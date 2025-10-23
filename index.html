@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Chatbot 💬</title>
+  <link rel="icon" type="image/x-icon" href="chatbot.jpeg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #0e0e0e;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 400px;
+      height: 550px;
+      background-image: url("download (1).jpeg");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 1px 8px 25px rgba(240, 236, 236, 0.511);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #03057e;
+      color: #f0eaea;
+      text-align: center;
+      padding: 15px;
+      font-size: 35px;
+      font-weight: bold;
+      
+      
+    }
+
+    .chat {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bot-message, .user-message {
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      max-width: 80%;
+      word-wrap: break-word;
+    }
+
+    .bot-message {
+      background: #3a3836;
+      align-self: flex-start;
+      color: #f0eded;
+    }
+
+    .user-message {
+      background: #140597;
+      color: white;
+      padding: 8px 12px;
+      align-self: flex-end;
+    }
+
+    .chat-footer {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #453f3f;
+      
+
+    }
+    
+    .chat-footer input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #979090;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .chat-footer button {
+      background: #6178ea;
+      color: #ffffff;
+      border: none;
+      padding: 8px 15px;
+      margin-left: 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .chat-footer button:hover {
+      background: #0d0f87;
+      color: aliceblue;
+    }
+  </style>
+</head>
+<body>
+<div class="chat-container">
+  <div class="chat-header">SD BotX🤖</div>
+  <div class="chat" id="chat">
+    <div class="bot-message">Hey Amigo 👋 I am SDIT SD BotX 😉, your personal Shreedevi Chatbot 🤖.</div>
+  </div>
+  <div class="chat-footer">
+    <input type="text" id="userInput" placeholder="Type your question..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  async function sendMessage() {
+    const input = document.getElementById("userInput");
+    const chat = document.getElementById("chat");
+    const question = input.value.trim();
+    if (!question) return;
+
+    // Display user message
+    const userMsg = document.createElement("div");
+    userMsg.classList.add("user-message");
+    userMsg.textContent = question;
+    chat.appendChild(userMsg);
+
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question })
+      });
+
+      const data = await res.json();
+
+      const botMsg = document.createElement("div");
+      botMsg.classList.add("bot-message");
+      botMsg.textContent = data.answer || "Sorry, I couldn't get a response.";
+      chat.appendChild(botMsg);
+      chat.scrollTop = chat.scrollHeight;
+    } catch (err) {
+      const errorMsg = document.createElement("div");
+      errorMsg.classList.add("bot-message");
+      errorMsg.textContent = "⚠️ Server error. Please try again later.";
+      chat.appendChild(errorMsg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+  }
+</script>
+
+
+</body>
+</html>
